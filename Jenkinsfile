@@ -30,13 +30,13 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t employee-management:v2 .'
+                sh 'docker build -t employee-management:v4 .'
             }
         }
 
         stage('Trivy Security Scan') {
             steps {
-                sh 'trivy image --severity HIGH,CRITICAL --exit-code 1 employee-management:v2'
+                sh 'trivy image --severity HIGH,CRITICAL --exit-code 1 employee-management:v4'
             }
         }
     }

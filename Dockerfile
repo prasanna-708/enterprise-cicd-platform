@@ -1,3 +1,4 @@
+
 # Stage 1: Build the application
 FROM maven:3.9.9-eclipse-temurin-21 AS build
 
@@ -11,6 +12,11 @@ RUN mvn clean package -DskipTests
 # Stage 2: Run the application
 FROM eclipse-temurin:21-jre
 
+# Update operating system security packages
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
@@ -18,3 +24,4 @@ COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8081
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
+
