@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -29,7 +30,13 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t employee-management:v1 .'
+                sh 'docker build -t employee-management:v2 .'
+            }
+        }
+
+        stage('Trivy Security Scan') {
+            steps {
+                sh 'trivy image --severity HIGH,CRITICAL --exit-code 1 employee-management:v2'
             }
         }
     }
@@ -43,3 +50,4 @@ pipeline {
         }
     }
 }
+
