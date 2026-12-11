@@ -4,12 +4,12 @@ target/
 # Java compiled files
 *.class
 
-# Logs
-*.log
-
 # IDE files
 .idea/
 .vscode/
+
+# Logs
+*.log
 *.iml
 
 # Operating system files
