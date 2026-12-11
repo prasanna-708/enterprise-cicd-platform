@@ -11,22 +11,25 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building Java application'
                 sh 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running application tests'
                 sh 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
-                echo 'Packaging application'
-                sh 'mvn package -DskipTests'
+                sh 'mvn clean package -DskipTests'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t employee-management:v1 .'
             }
         }
     }
